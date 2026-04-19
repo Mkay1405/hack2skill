@@ -1,0 +1,548 @@
+
+=== TABLES ===
+┌─────────┬──────────────┬────────────────────────────┐
+│ (index) │ table_schema │ table_name                 │
+├─────────┼──────────────┼────────────────────────────┤
+│ 0       │ 'neon_auth'  │ 'account'                  │
+│ 1       │ 'neon_auth'  │ 'invitation'               │
+│ 2       │ 'neon_auth'  │ 'jwks'                     │
+│ 3       │ 'neon_auth'  │ 'member'                   │
+│ 4       │ 'neon_auth'  │ 'organization'             │
+│ 5       │ 'neon_auth'  │ 'project_config'           │
+│ 6       │ 'neon_auth'  │ 'session'                  │
+│ 7       │ 'neon_auth'  │ 'user'                     │
+│ 8       │ 'neon_auth'  │ 'verification'             │
+│ 9       │ 'public'     │ 'bank_accounts'            │
+│ 10      │ 'public'     │ 'bank_transactions'        │
+│ 11      │ 'public'     │ 'bill_line_items'          │
+│ 12      │ 'public'     │ 'billing_periods'          │
+│ 13      │ 'public'     │ 'bills'                    │
+│ 14      │ 'public'     │ 'charge_categories'        │
+│ 15      │ 'public'     │ 'charge_rate_configs'      │
+│ 16      │ 'public'     │ 'flat_memberships'         │
+│ 17      │ 'public'     │ 'flats'                    │
+│ 18      │ 'public'     │ 'interest_ledger'          │
+│ 19      │ 'public'     │ 'members'                  │
+│ 20      │ 'public'     │ 'payment_allocations'      │
+│ 21      │ 'public'     │ 'payments'                 │
+│ 22      │ 'public'     │ 'reconciliation_entries'   │
+│ 23      │ 'public'     │ 'societies'                │
+│ 24      │ 'public'     │ 'v_flat_outstanding'       │
+│ 25      │ 'public'     │ 'v_interest_summary'       │
+│ 26      │ 'public'     │ 'v_period_collection'      │
+│ 27      │ 'public'     │ 'v_reconciliation_summary' │
+│ 28      │ 'public'     │ 'wings'                    │
+└─────────┴──────────────┴────────────────────────────┘
+
+=== COLUMNS IN neon_auth.account ===
+┌─────────┬─────────────────────────┬────────────────────────────┬─────────────┬─────────────────────┐
+│ (index) │ column_name             │ data_type                  │ is_nullable │ column_default      │
+├─────────┼─────────────────────────┼────────────────────────────┼─────────────┼─────────────────────┤
+│ 0       │ 'id'                    │ 'uuid'                     │ 'NO'        │ 'gen_random_uuid()' │
+│ 1       │ 'accountId'             │ 'text'                     │ 'NO'        │ null                │
+│ 2       │ 'providerId'            │ 'text'                     │ 'NO'        │ null                │
+│ 3       │ 'userId'                │ 'uuid'                     │ 'NO'        │ null                │
+│ 4       │ 'accessToken'           │ 'text'                     │ 'YES'       │ null                │
+│ 5       │ 'refreshToken'          │ 'text'                     │ 'YES'       │ null                │
+│ 6       │ 'idToken'               │ 'text'                     │ 'YES'       │ null                │
+│ 7       │ 'accessTokenExpiresAt'  │ 'timestamp with time zone' │ 'YES'       │ null                │
+│ 8       │ 'refreshTokenExpiresAt' │ 'timestamp with time zone' │ 'YES'       │ null                │
+│ 9       │ 'scope'                 │ 'text'                     │ 'YES'       │ null                │
+│ 10      │ 'password'              │ 'text'                     │ 'YES'       │ null                │
+│ 11      │ 'createdAt'             │ 'timestamp with time zone' │ 'NO'        │ 'CURRENT_TIMESTAMP' │
+│ 12      │ 'updatedAt'             │ 'timestamp with time zone' │ 'NO'        │ null                │
+└─────────┴─────────────────────────┴────────────────────────────┴─────────────┴─────────────────────┘
+
+=== COLUMNS IN neon_auth.invitation ===
+┌─────────┬──────────────────┬────────────────────────────┬─────────────┬─────────────────────┐
+│ (index) │ column_name      │ data_type                  │ is_nullable │ column_default      │
+├─────────┼──────────────────┼────────────────────────────┼─────────────┼─────────────────────┤
+│ 0       │ 'id'             │ 'uuid'                     │ 'NO'        │ 'gen_random_uuid()' │
+│ 1       │ 'organizationId' │ 'uuid'                     │ 'NO'        │ null                │
+│ 2       │ 'email'          │ 'text'                     │ 'NO'        │ null                │
+│ 3       │ 'role'           │ 'text'                     │ 'YES'       │ null                │
+│ 4       │ 'status'         │ 'text'                     │ 'NO'        │ null                │
+│ 5       │ 'expiresAt'      │ 'timestamp with time zone' │ 'NO'        │ null                │
+│ 6       │ 'createdAt'      │ 'timestamp with time zone' │ 'NO'        │ 'CURRENT_TIMESTAMP' │
+│ 7       │ 'inviterId'      │ 'uuid'                     │ 'NO'        │ null                │
+└─────────┴──────────────────┴────────────────────────────┴─────────────┴─────────────────────┘
+
+=== COLUMNS IN neon_auth.jwks ===
+┌─────────┬──────────────┬────────────────────────────┬─────────────┬─────────────────────┐
+│ (index) │ column_name  │ data_type                  │ is_nullable │ column_default      │
+├─────────┼──────────────┼────────────────────────────┼─────────────┼─────────────────────┤
+│ 0       │ 'id'         │ 'uuid'                     │ 'NO'        │ 'gen_random_uuid()' │
+│ 1       │ 'publicKey'  │ 'text'                     │ 'NO'        │ null                │
+│ 2       │ 'privateKey' │ 'text'                     │ 'NO'        │ null                │
+│ 3       │ 'createdAt'  │ 'timestamp with time zone' │ 'NO'        │ null                │
+│ 4       │ 'expiresAt'  │ 'timestamp with time zone' │ 'YES'       │ null                │
+└─────────┴──────────────┴────────────────────────────┴─────────────┴─────────────────────┘
+
+=== COLUMNS IN neon_auth.member ===
+┌─────────┬──────────────────┬────────────────────────────┬─────────────┬─────────────────────┐
+│ (index) │ column_name      │ data_type                  │ is_nullable │ column_default      │
+├─────────┼──────────────────┼────────────────────────────┼─────────────┼─────────────────────┤
+│ 0       │ 'id'             │ 'uuid'                     │ 'NO'        │ 'gen_random_uuid()' │
+│ 1       │ 'organizationId' │ 'uuid'                     │ 'NO'        │ null                │
+│ 2       │ 'userId'         │ 'uuid'                     │ 'NO'        │ null                │
+│ 3       │ 'role'           │ 'text'                     │ 'NO'        │ null                │
+│ 4       │ 'createdAt'      │ 'timestamp with time zone' │ 'NO'        │ null                │
+└─────────┴──────────────────┴────────────────────────────┴─────────────┴─────────────────────┘
+
+=== COLUMNS IN neon_auth.organization ===
+┌─────────┬─────────────┬────────────────────────────┬─────────────┬─────────────────────┐
+│ (index) │ column_name │ data_type                  │ is_nullable │ column_default      │
+├─────────┼─────────────┼────────────────────────────┼─────────────┼─────────────────────┤
+│ 0       │ 'id'        │ 'uuid'                     │ 'NO'        │ 'gen_random_uuid()' │
+│ 1       │ 'name'      │ 'text'                     │ 'NO'        │ null                │
+│ 2       │ 'slug'      │ 'text'                     │ 'NO'        │ null                │
+│ 3       │ 'logo'      │ 'text'                     │ 'YES'       │ null                │
+│ 4       │ 'createdAt' │ 'timestamp with time zone' │ 'NO'        │ null                │
+│ 5       │ 'metadata'  │ 'text'                     │ 'YES'       │ null                │
+└─────────┴─────────────┴────────────────────────────┴─────────────┴─────────────────────┘
+
+=== COLUMNS IN neon_auth.project_config ===
+┌─────────┬──────────────────────┬────────────────────────────┬─────────────┬─────────────────────┐
+│ (index) │ column_name          │ data_type                  │ is_nullable │ column_default      │
+├─────────┼──────────────────────┼────────────────────────────┼─────────────┼─────────────────────┤
+│ 0       │ 'id'                 │ 'uuid'                     │ 'NO'        │ 'gen_random_uuid()' │
+│ 1       │ 'name'               │ 'text'                     │ 'NO'        │ null                │
+│ 2       │ 'endpoint_id'        │ 'text'                     │ 'NO'        │ null                │
+│ 3       │ 'created_at'         │ 'timestamp with time zone' │ 'NO'        │ 'CURRENT_TIMESTAMP' │
+│ 4       │ 'updated_at'         │ 'timestamp with time zone' │ 'NO'        │ 'CURRENT_TIMESTAMP' │
+│ 5       │ 'trusted_origins'    │ 'jsonb'                    │ 'NO'        │ null                │
+│ 6       │ 'social_providers'   │ 'jsonb'                    │ 'NO'        │ null                │
+│ 7       │ 'email_provider'     │ 'jsonb'                    │ 'YES'       │ null                │
+│ 8       │ 'email_and_password' │ 'jsonb'                    │ 'YES'       │ null                │
+│ 9       │ 'allow_localhost'    │ 'boolean'                  │ 'NO'        │ null                │
+│ 10      │ 'plugin_configs'     │ 'jsonb'                    │ 'YES'       │ null                │
+│ 11      │ 'webhook_config'     │ 'jsonb'                    │ 'YES'       │ null                │
+└─────────┴──────────────────────┴────────────────────────────┴─────────────┴─────────────────────┘
+
+=== COLUMNS IN neon_auth.session ===
+┌─────────┬────────────────────────┬────────────────────────────┬─────────────┬─────────────────────┐
+│ (index) │ column_name            │ data_type                  │ is_nullable │ column_default      │
+├─────────┼────────────────────────┼────────────────────────────┼─────────────┼─────────────────────┤
+│ 0       │ 'id'                   │ 'uuid'                     │ 'NO'        │ 'gen_random_uuid()' │
+│ 1       │ 'expiresAt'            │ 'timestamp with time zone' │ 'NO'        │ null                │
+│ 2       │ 'token'                │ 'text'                     │ 'NO'        │ null                │
+│ 3       │ 'createdAt'            │ 'timestamp with time zone' │ 'NO'        │ 'CURRENT_TIMESTAMP' │
+│ 4       │ 'updatedAt'            │ 'timestamp with time zone' │ 'NO'        │ null                │
+│ 5       │ 'ipAddress'            │ 'text'                     │ 'YES'       │ null                │
+│ 6       │ 'userAgent'            │ 'text'                     │ 'YES'       │ null                │
+│ 7       │ 'userId'               │ 'uuid'                     │ 'NO'        │ null                │
+│ 8       │ 'impersonatedBy'       │ 'text'                     │ 'YES'       │ null                │
+│ 9       │ 'activeOrganizationId' │ 'text'                     │ 'YES'       │ null                │
+└─────────┴────────────────────────┴────────────────────────────┴─────────────┴─────────────────────┘
+
+=== COLUMNS IN neon_auth.user ===
+┌─────────┬─────────────────┬────────────────────────────┬─────────────┬─────────────────────┐
+│ (index) │ column_name     │ data_type                  │ is_nullable │ column_default      │
+├─────────┼─────────────────┼────────────────────────────┼─────────────┼─────────────────────┤
+│ 0       │ 'id'            │ 'uuid'                     │ 'NO'        │ 'gen_random_uuid()' │
+│ 1       │ 'name'          │ 'text'                     │ 'NO'        │ null                │
+│ 2       │ 'email'         │ 'text'                     │ 'NO'        │ null                │
+│ 3       │ 'emailVerified' │ 'boolean'                  │ 'NO'        │ null                │
+│ 4       │ 'image'         │ 'text'                     │ 'YES'       │ null                │
+│ 5       │ 'createdAt'     │ 'timestamp with time zone' │ 'NO'        │ 'CURRENT_TIMESTAMP' │
+│ 6       │ 'updatedAt'     │ 'timestamp with time zone' │ 'NO'        │ 'CURRENT_TIMESTAMP' │
+│ 7       │ 'role'          │ 'text'                     │ 'YES'       │ null                │
+│ 8       │ 'banned'        │ 'boolean'                  │ 'YES'       │ null                │
+│ 9       │ 'banReason'     │ 'text'                     │ 'YES'       │ null                │
+│ 10      │ 'banExpires'    │ 'timestamp with time zone' │ 'YES'       │ null                │
+└─────────┴─────────────────┴────────────────────────────┴─────────────┴─────────────────────┘
+
+=== COLUMNS IN neon_auth.verification ===
+┌─────────┬──────────────┬────────────────────────────┬─────────────┬─────────────────────┐
+│ (index) │ column_name  │ data_type                  │ is_nullable │ column_default      │
+├─────────┼──────────────┼────────────────────────────┼─────────────┼─────────────────────┤
+│ 0       │ 'id'         │ 'uuid'                     │ 'NO'        │ 'gen_random_uuid()' │
+│ 1       │ 'identifier' │ 'text'                     │ 'NO'        │ null                │
+│ 2       │ 'value'      │ 'text'                     │ 'NO'        │ null                │
+│ 3       │ 'expiresAt'  │ 'timestamp with time zone' │ 'NO'        │ null                │
+│ 4       │ 'createdAt'  │ 'timestamp with time zone' │ 'NO'        │ 'CURRENT_TIMESTAMP' │
+│ 5       │ 'updatedAt'  │ 'timestamp with time zone' │ 'NO'        │ 'CURRENT_TIMESTAMP' │
+└─────────┴──────────────┴────────────────────────────┴─────────────┴─────────────────────┘
+
+=== COLUMNS IN public.bank_accounts ===
+┌─────────┬───────────────────┬────────────────────────────┬─────────────┬──────────────────────┐
+│ (index) │ column_name       │ data_type                  │ is_nullable │ column_default       │
+├─────────┼───────────────────┼────────────────────────────┼─────────────┼──────────────────────┤
+│ 0       │ 'id'              │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()' │
+│ 1       │ 'society_id'      │ 'uuid'                     │ 'NO'        │ null                 │
+│ 2       │ 'account_name'    │ 'text'                     │ 'NO'        │ null                 │
+│ 3       │ 'bank_name'       │ 'text'                     │ 'NO'        │ null                 │
+│ 4       │ 'branch_name'     │ 'text'                     │ 'YES'       │ null                 │
+│ 5       │ 'account_number'  │ 'text'                     │ 'NO'        │ null                 │
+│ 6       │ 'ifsc_code'       │ 'text'                     │ 'NO'        │ null                 │
+│ 7       │ 'account_type'    │ 'text'                     │ 'NO'        │ "'savings'::text"    │
+│ 8       │ 'is_primary'      │ 'boolean'                  │ 'NO'        │ 'false'              │
+│ 9       │ 'opening_balance' │ 'numeric'                  │ 'NO'        │ '0'                  │
+│ 10      │ 'opening_date'    │ 'date'                     │ 'NO'        │ null                 │
+│ 11      │ 'is_active'       │ 'boolean'                  │ 'NO'        │ 'true'               │
+│ 12      │ 'created_at'      │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+└─────────┴───────────────────┴────────────────────────────┴─────────────┴──────────────────────┘
+
+=== COLUMNS IN public.bank_transactions ===
+┌─────────┬─────────────────────────┬────────────────────────────┬─────────────┬─────────────────────────────────────────┐
+│ (index) │ column_name             │ data_type                  │ is_nullable │ column_default                          │
+├─────────┼─────────────────────────┼────────────────────────────┼─────────────┼─────────────────────────────────────────┤
+│ 0       │ 'id'                    │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()'                    │
+│ 1       │ 'bank_account_id'       │ 'uuid'                     │ 'NO'        │ null                                    │
+│ 2       │ 'transaction_date'      │ 'date'                     │ 'NO'        │ null                                    │
+│ 3       │ 'value_date'            │ 'date'                     │ 'YES'       │ null                                    │
+│ 4       │ 'description'           │ 'text'                     │ 'NO'        │ null                                    │
+│ 5       │ 'reference_number'      │ 'text'                     │ 'YES'       │ null                                    │
+│ 6       │ 'cheque_number'         │ 'text'                     │ 'YES'       │ null                                    │
+│ 7       │ 'utr_number'            │ 'text'                     │ 'YES'       │ null                                    │
+│ 8       │ 'transaction_type'      │ 'USER-DEFINED'             │ 'NO'        │ null                                    │
+│ 9       │ 'amount'                │ 'numeric'                  │ 'NO'        │ null                                    │
+│ 10      │ 'running_balance'       │ 'numeric'                  │ 'YES'       │ null                                    │
+│ 11      │ 'reconciliation_status' │ 'USER-DEFINED'             │ 'NO'        │ "'unreconciled'::reconciliation_status" │
+│ 12      │ 'import_batch_id'       │ 'uuid'                     │ 'YES'       │ null                                    │
+│ 13      │ 'imported_at'           │ 'timestamp with time zone' │ 'NO'        │ 'now()'                                 │
+│ 14      │ 'raw_data'              │ 'jsonb'                    │ 'YES'       │ null                                    │
+│ 15      │ 'created_at'            │ 'timestamp with time zone' │ 'NO'        │ 'now()'                                 │
+└─────────┴─────────────────────────┴────────────────────────────┴─────────────┴─────────────────────────────────────────┘
+
+=== COLUMNS IN public.bill_line_items ===
+┌─────────┬──────────────────────┬────────────────────────────┬─────────────┬──────────────────────┐
+│ (index) │ column_name          │ data_type                  │ is_nullable │ column_default       │
+├─────────┼──────────────────────┼────────────────────────────┼─────────────┼──────────────────────┤
+│ 0       │ 'id'                 │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()' │
+│ 1       │ 'bill_id'            │ 'uuid'                     │ 'NO'        │ null                 │
+│ 2       │ 'charge_category_id' │ 'uuid'                     │ 'NO'        │ null                 │
+│ 3       │ 'rate_config_id'     │ 'uuid'                     │ 'YES'       │ null                 │
+│ 4       │ 'description'        │ 'text'                     │ 'NO'        │ null                 │
+│ 5       │ 'basis'              │ 'USER-DEFINED'             │ 'NO'        │ null                 │
+│ 6       │ 'quantity'           │ 'numeric'                  │ 'NO'        │ '1'                  │
+│ 7       │ 'unit_rate'          │ 'numeric'                  │ 'NO'        │ null                 │
+│ 8       │ 'amount'             │ 'numeric'                  │ 'NO'        │ null                 │
+│ 9       │ 'gst_rate'           │ 'numeric'                  │ 'NO'        │ '0'                  │
+│ 10      │ 'gst_amount'         │ 'numeric'                  │ 'NO'        │ '0'                  │
+│ 11      │ 'total_amount'       │ 'numeric'                  │ 'NO'        │ null                 │
+│ 12      │ 'display_order'      │ 'integer'                  │ 'NO'        │ '0'                  │
+│ 13      │ 'created_at'         │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+└─────────┴──────────────────────┴────────────────────────────┴─────────────┴──────────────────────┘
+
+=== COLUMNS IN public.billing_periods ===
+┌─────────┬─────────────────┬────────────────────────────┬─────────────┬──────────────────────────────────┐
+│ (index) │ column_name     │ data_type                  │ is_nullable │ column_default                   │
+├─────────┼─────────────────┼────────────────────────────┼─────────────┼──────────────────────────────────┤
+│ 0       │ 'id'            │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()'             │
+│ 1       │ 'society_id'    │ 'uuid'                     │ 'NO'        │ null                             │
+│ 2       │ 'period_month'  │ 'integer'                  │ 'NO'        │ null                             │
+│ 3       │ 'period_year'   │ 'integer'                  │ 'NO'        │ null                             │
+│ 4       │ 'due_date'      │ 'date'                     │ 'NO'        │ null                             │
+│ 5       │ 'late_fee_date' │ 'timestamp with time zone' │ 'NO'        │ null                             │
+│ 6       │ 'status'        │ 'USER-DEFINED'             │ 'NO'        │ "'draft'::billing_period_status" │
+│ 7       │ 'generated_at'  │ 'timestamp with time zone' │ 'YES'       │ null                             │
+│ 8       │ 'generated_by'  │ 'uuid'                     │ 'YES'       │ null                             │
+│ 9       │ 'published_at'  │ 'timestamp with time zone' │ 'YES'       │ null                             │
+│ 10      │ 'closed_at'     │ 'timestamp with time zone' │ 'YES'       │ null                             │
+│ 11      │ 'notes'         │ 'text'                     │ 'YES'       │ null                             │
+│ 12      │ 'created_at'    │ 'timestamp with time zone' │ 'NO'        │ 'now()'                          │
+│ 13      │ 'updated_at'    │ 'timestamp with time zone' │ 'NO'        │ 'now()'                          │
+└─────────┴─────────────────┴────────────────────────────┴─────────────┴──────────────────────────────────┘
+
+=== COLUMNS IN public.bills ===
+┌─────────┬───────────────────────┬────────────────────────────┬─────────────┬──────────────────────────┐
+│ (index) │ column_name           │ data_type                  │ is_nullable │ column_default           │
+├─────────┼───────────────────────┼────────────────────────────┼─────────────┼──────────────────────────┤
+│ 0       │ 'id'                  │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()'     │
+│ 1       │ 'billing_period_id'   │ 'uuid'                     │ 'NO'        │ null                     │
+│ 2       │ 'flat_id'             │ 'uuid'                     │ 'NO'        │ null                     │
+│ 3       │ 'bill_number'         │ 'text'                     │ 'NO'        │ null                     │
+│ 4       │ 'base_amount'         │ 'numeric'                  │ 'NO'        │ '0'                      │
+│ 5       │ 'tax_amount'          │ 'numeric'                  │ 'NO'        │ '0'                      │
+│ 6       │ 'arrears_amount'      │ 'numeric'                  │ 'NO'        │ '0'                      │
+│ 7       │ 'interest_amount'     │ 'numeric'                  │ 'NO'        │ '0'                      │
+│ 8       │ 'other_adjustments'   │ 'numeric'                  │ 'NO'        │ '0'                      │
+│ 9       │ 'total_amount'        │ 'numeric'                  │ 'NO'        │ '0'                      │
+│ 10      │ 'paid_amount'         │ 'numeric'                  │ 'NO'        │ '0'                      │
+│ 11      │ 'balance_amount'      │ 'numeric'                  │ 'YES'       │ null                     │
+│ 12      │ 'status'              │ 'USER-DEFINED'             │ 'NO'        │ "'pending'::bill_status" │
+│ 13      │ 'is_late_fee_applied' │ 'boolean'                  │ 'NO'        │ 'false'                  │
+│ 14      │ 'late_fee_applied_at' │ 'timestamp with time zone' │ 'YES'       │ null                     │
+│ 15      │ 'waiver_reason'       │ 'text'                     │ 'YES'       │ null                     │
+│ 16      │ 'waived_by'           │ 'uuid'                     │ 'YES'       │ null                     │
+│ 17      │ 'notes'               │ 'text'                     │ 'YES'       │ null                     │
+│ 18      │ 'created_at'          │ 'timestamp with time zone' │ 'NO'        │ 'now()'                  │
+│ 19      │ 'updated_at'          │ 'timestamp with time zone' │ 'NO'        │ 'now()'                  │
+└─────────┴───────────────────────┴────────────────────────────┴─────────────┴──────────────────────────┘
+
+=== COLUMNS IN public.charge_categories ===
+┌─────────┬──────────────────┬────────────────────────────┬─────────────┬──────────────────────┐
+│ (index) │ column_name      │ data_type                  │ is_nullable │ column_default       │
+├─────────┼──────────────────┼────────────────────────────┼─────────────┼──────────────────────┤
+│ 0       │ 'id'             │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()' │
+│ 1       │ 'society_id'     │ 'uuid'                     │ 'NO'        │ null                 │
+│ 2       │ 'name'           │ 'text'                     │ 'NO'        │ null                 │
+│ 3       │ 'code'           │ 'text'                     │ 'NO'        │ null                 │
+│ 4       │ 'description'    │ 'text'                     │ 'YES'       │ null                 │
+│ 5       │ 'is_taxable'     │ 'boolean'                  │ 'NO'        │ 'false'              │
+│ 6       │ 'gst_rate'       │ 'numeric'                  │ 'YES'       │ null                 │
+│ 7       │ 'ledger_account' │ 'text'                     │ 'YES'       │ null                 │
+│ 8       │ 'display_order'  │ 'integer'                  │ 'NO'        │ '0'                  │
+│ 9       │ 'is_active'      │ 'boolean'                  │ 'NO'        │ 'true'               │
+│ 10      │ 'created_at'     │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+└─────────┴──────────────────┴────────────────────────────┴─────────────┴──────────────────────┘
+
+=== COLUMNS IN public.charge_rate_configs ===
+┌─────────┬──────────────────────┬────────────────────────────┬─────────────┬─────────────────────────┐
+│ (index) │ column_name          │ data_type                  │ is_nullable │ column_default          │
+├─────────┼──────────────────────┼────────────────────────────┼─────────────┼─────────────────────────┤
+│ 0       │ 'id'                 │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()'    │
+│ 1       │ 'society_id'         │ 'uuid'                     │ 'NO'        │ null                    │
+│ 2       │ 'charge_category_id' │ 'uuid'                     │ 'NO'        │ null                    │
+│ 3       │ 'flat_id'            │ 'uuid'                     │ 'YES'       │ null                    │
+│ 4       │ 'flat_type'          │ 'USER-DEFINED'             │ 'YES'       │ null                    │
+│ 5       │ 'basis'              │ 'USER-DEFINED'             │ 'NO'        │ "'fixed'::charge_basis" │
+│ 6       │ 'rate_amount'        │ 'numeric'                  │ 'NO'        │ null                    │
+│ 7       │ 'effective_from'     │ 'date'                     │ 'NO'        │ null                    │
+│ 8       │ 'effective_to'       │ 'date'                     │ 'YES'       │ null                    │
+│ 9       │ 'approved_by'        │ 'uuid'                     │ 'YES'       │ null                    │
+│ 10      │ 'resolution_ref'     │ 'text'                     │ 'YES'       │ null                    │
+│ 11      │ 'created_at'         │ 'timestamp with time zone' │ 'NO'        │ 'now()'                 │
+└─────────┴──────────────────────┴────────────────────────────┴─────────────┴─────────────────────────┘
+
+=== COLUMNS IN public.flat_memberships ===
+┌─────────┬─────────────────┬────────────────────────────┬─────────────┬───────────────────────────────┐
+│ (index) │ column_name     │ data_type                  │ is_nullable │ column_default                │
+├─────────┼─────────────────┼────────────────────────────┼─────────────┼───────────────────────────────┤
+│ 0       │ 'id'            │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()'          │
+│ 1       │ 'flat_id'       │ 'uuid'                     │ 'NO'        │ null                          │
+│ 2       │ 'member_id'     │ 'uuid'                     │ 'NO'        │ null                          │
+│ 3       │ 'member_role'   │ 'USER-DEFINED'             │ 'NO'        │ "'owner'::member_role"        │
+│ 4       │ 'is_primary'    │ 'boolean'                  │ 'NO'        │ 'false'                       │
+│ 5       │ 'status'        │ 'USER-DEFINED'             │ 'NO'        │ "'active'::membership_status" │
+│ 6       │ 'start_date'    │ 'date'                     │ 'NO'        │ null                          │
+│ 7       │ 'end_date'      │ 'date'                     │ 'YES'       │ null                          │
+│ 8       │ 'agreement_ref' │ 'text'                     │ 'YES'       │ null                          │
+│ 9       │ 'created_at'    │ 'timestamp with time zone' │ 'NO'        │ 'now()'                       │
+│ 10      │ 'updated_at'    │ 'timestamp with time zone' │ 'NO'        │ 'now()'                       │
+└─────────┴─────────────────┴────────────────────────────┴─────────────┴───────────────────────────────┘
+
+=== COLUMNS IN public.flats ===
+┌─────────┬─────────────────┬────────────────────────────┬─────────────┬──────────────────────┐
+│ (index) │ column_name     │ data_type                  │ is_nullable │ column_default       │
+├─────────┼─────────────────┼────────────────────────────┼─────────────┼──────────────────────┤
+│ 0       │ 'id'            │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()' │
+│ 1       │ 'society_id'    │ 'uuid'                     │ 'NO'        │ null                 │
+│ 2       │ 'wing_id'       │ 'uuid'                     │ 'YES'       │ null                 │
+│ 3       │ 'flat_number'   │ 'text'                     │ 'NO'        │ null                 │
+│ 4       │ 'floor_number'  │ 'integer'                  │ 'YES'       │ null                 │
+│ 5       │ 'flat_type'     │ 'USER-DEFINED'             │ 'YES'       │ null                 │
+│ 6       │ 'area_sqft'     │ 'numeric'                  │ 'YES'       │ null                 │
+│ 7       │ 'parking_slots' │ 'integer'                  │ 'NO'        │ '0'                  │
+│ 8       │ 'is_commercial' │ 'boolean'                  │ 'NO'        │ 'false'              │
+│ 9       │ 'is_active'     │ 'boolean'                  │ 'NO'        │ 'true'               │
+│ 10      │ 'created_at'    │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+│ 11      │ 'updated_at'    │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+└─────────┴─────────────────┴────────────────────────────┴─────────────┴──────────────────────┘
+
+=== COLUMNS IN public.interest_ledger ===
+┌─────────┬─────────────────────┬────────────────────────────┬─────────────┬──────────────────────┐
+│ (index) │ column_name         │ data_type                  │ is_nullable │ column_default       │
+├─────────┼─────────────────────┼────────────────────────────┼─────────────┼──────────────────────┤
+│ 0       │ 'id'                │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()' │
+│ 1       │ 'society_id'        │ 'uuid'                     │ 'NO'        │ null                 │
+│ 2       │ 'flat_id'           │ 'uuid'                     │ 'NO'        │ null                 │
+│ 3       │ 'bill_id'           │ 'uuid'                     │ 'YES'       │ null                 │
+│ 4       │ 'billing_period_id' │ 'uuid'                     │ 'YES'       │ null                 │
+│ 5       │ 'principal_amount'  │ 'numeric'                  │ 'NO'        │ null                 │
+│ 6       │ 'annual_rate'       │ 'numeric'                  │ 'NO'        │ '18.00'              │
+│ 7       │ 'days_overdue'      │ 'integer'                  │ 'YES'       │ null                 │
+│ 8       │ 'interest_amount'   │ 'numeric'                  │ 'NO'        │ null                 │
+│ 9       │ 'calculation_date'  │ 'date'                     │ 'NO'        │ null                 │
+│ 10      │ 'is_waived'         │ 'boolean'                  │ 'NO'        │ 'false'              │
+│ 11      │ 'waiver_reason'     │ 'text'                     │ 'YES'       │ null                 │
+│ 12      │ 'waived_by'         │ 'uuid'                     │ 'YES'       │ null                 │
+│ 13      │ 'waived_at'         │ 'timestamp with time zone' │ 'YES'       │ null                 │
+│ 14      │ 'created_at'        │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+└─────────┴─────────────────────┴────────────────────────────┴─────────────┴──────────────────────┘
+
+=== COLUMNS IN public.members ===
+┌─────────┬───────────────────┬────────────────────────────┬─────────────┬──────────────────────┐
+│ (index) │ column_name       │ data_type                  │ is_nullable │ column_default       │
+├─────────┼───────────────────┼────────────────────────────┼─────────────┼──────────────────────┤
+│ 0       │ 'id'              │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()' │
+│ 1       │ 'society_id'      │ 'uuid'                     │ 'NO'        │ null                 │
+│ 2       │ 'full_name'       │ 'text'                     │ 'NO'        │ null                 │
+│ 3       │ 'email'           │ 'text'                     │ 'YES'       │ null                 │
+│ 4       │ 'phone'           │ 'text'                     │ 'YES'       │ null                 │
+│ 5       │ 'alternate_phone' │ 'text'                     │ 'YES'       │ null                 │
+│ 6       │ 'pan_number'      │ 'text'                     │ 'YES'       │ null                 │
+│ 7       │ 'aadhaar_last4'   │ 'text'                     │ 'YES'       │ null                 │
+│ 8       │ 'auth_user_id'    │ 'uuid'                     │ 'YES'       │ null                 │
+│ 9       │ 'is_committee'    │ 'boolean'                  │ 'NO'        │ 'false'              │
+│ 10      │ 'committee_role'  │ 'text'                     │ 'YES'       │ null                 │
+│ 11      │ 'created_at'      │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+│ 12      │ 'updated_at'      │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+└─────────┴───────────────────┴────────────────────────────┴─────────────┴──────────────────────┘
+
+=== COLUMNS IN public.payment_allocations ===
+┌─────────┬────────────────────┬────────────────────────────┬─────────────┬──────────────────────┐
+│ (index) │ column_name        │ data_type                  │ is_nullable │ column_default       │
+├─────────┼────────────────────┼────────────────────────────┼─────────────┼──────────────────────┤
+│ 0       │ 'id'               │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()' │
+│ 1       │ 'payment_id'       │ 'uuid'                     │ 'NO'        │ null                 │
+│ 2       │ 'bill_id'          │ 'uuid'                     │ 'NO'        │ null                 │
+│ 3       │ 'allocated_amount' │ 'numeric'                  │ 'NO'        │ null                 │
+│ 4       │ 'allocation_note'  │ 'text'                     │ 'YES'       │ null                 │
+│ 5       │ 'created_at'       │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+└─────────┴────────────────────┴────────────────────────────┴─────────────┴──────────────────────┘
+
+=== COLUMNS IN public.payments ===
+┌─────────┬───────────────────────┬────────────────────────────┬─────────────┬─────────────────────────────┐
+│ (index) │ column_name           │ data_type                  │ is_nullable │ column_default              │
+├─────────┼───────────────────────┼────────────────────────────┼─────────────┼─────────────────────────────┤
+│ 0       │ 'id'                  │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()'        │
+│ 1       │ 'society_id'          │ 'uuid'                     │ 'NO'        │ null                        │
+│ 2       │ 'flat_id'             │ 'uuid'                     │ 'NO'        │ null                        │
+│ 3       │ 'member_id'           │ 'uuid'                     │ 'YES'       │ null                        │
+│ 4       │ 'payment_number'      │ 'text'                     │ 'NO'        │ null                        │
+│ 5       │ 'payment_date'        │ 'date'                     │ 'NO'        │ null                        │
+│ 6       │ 'amount'              │ 'numeric'                  │ 'NO'        │ null                        │
+│ 7       │ 'mode'                │ 'USER-DEFINED'             │ 'NO'        │ null                        │
+│ 8       │ 'status'              │ 'USER-DEFINED'             │ 'NO'        │ "'pending'::payment_status" │
+│ 9       │ 'gateway_ref'         │ 'text'                     │ 'YES'       │ null                        │
+│ 10      │ 'gateway_txn_id'      │ 'text'                     │ 'YES'       │ null                        │
+│ 11      │ 'utr_number'          │ 'text'                     │ 'YES'       │ null                        │
+│ 12      │ 'instrument_number'   │ 'text'                     │ 'YES'       │ null                        │
+│ 13      │ 'instrument_date'     │ 'date'                     │ 'YES'       │ null                        │
+│ 14      │ 'bank_name'           │ 'text'                     │ 'YES'       │ null                        │
+│ 15      │ 'branch_name'         │ 'text'                     │ 'YES'       │ null                        │
+│ 16      │ 'micr_code'           │ 'text'                     │ 'YES'       │ null                        │
+│ 17      │ 'cleared_date'        │ 'date'                     │ 'YES'       │ null                        │
+│ 18      │ 'bounced_date'        │ 'date'                     │ 'YES'       │ null                        │
+│ 19      │ 'bounce_reason'       │ 'text'                     │ 'YES'       │ null                        │
+│ 20      │ 'bounce_charges'      │ 'numeric'                  │ 'YES'       │ null                        │
+│ 21      │ 'bank_account_id'     │ 'uuid'                     │ 'YES'       │ null                        │
+│ 22      │ 'bank_transaction_id' │ 'uuid'                     │ 'YES'       │ null                        │
+│ 23      │ 'receipt_url'         │ 'text'                     │ 'YES'       │ null                        │
+│ 24      │ 'notes'               │ 'text'                     │ 'YES'       │ null                        │
+│ 25      │ 'collected_by'        │ 'uuid'                     │ 'YES'       │ null                        │
+│ 26      │ 'created_at'          │ 'timestamp with time zone' │ 'NO'        │ 'now()'                     │
+│ 27      │ 'updated_at'          │ 'timestamp with time zone' │ 'NO'        │ 'now()'                     │
+└─────────┴───────────────────────┴────────────────────────────┴─────────────┴─────────────────────────────┘
+
+=== COLUMNS IN public.reconciliation_entries ===
+┌─────────┬───────────────────────┬────────────────────────────┬─────────────┬──────────────────────┐
+│ (index) │ column_name           │ data_type                  │ is_nullable │ column_default       │
+├─────────┼───────────────────────┼────────────────────────────┼─────────────┼──────────────────────┤
+│ 0       │ 'id'                  │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()' │
+│ 1       │ 'bank_account_id'     │ 'uuid'                     │ 'NO'        │ null                 │
+│ 2       │ 'bank_transaction_id' │ 'uuid'                     │ 'NO'        │ null                 │
+│ 3       │ 'payment_id'          │ 'uuid'                     │ 'YES'       │ null                 │
+│ 4       │ 'reconciled_amount'   │ 'numeric'                  │ 'NO'        │ null                 │
+│ 5       │ 'reconciled_at'       │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+│ 6       │ 'reconciled_by'       │ 'uuid'                     │ 'YES'       │ null                 │
+│ 7       │ 'category'            │ 'text'                     │ 'YES'       │ null                 │
+│ 8       │ 'notes'               │ 'text'                     │ 'YES'       │ null                 │
+│ 9       │ 'created_at'          │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+└─────────┴───────────────────────┴────────────────────────────┴─────────────┴──────────────────────┘
+
+=== COLUMNS IN public.societies ===
+┌─────────┬────────────────────────┬────────────────────────────┬─────────────┬───────────────────────┐
+│ (index) │ column_name            │ data_type                  │ is_nullable │ column_default        │
+├─────────┼────────────────────────┼────────────────────────────┼─────────────┼───────────────────────┤
+│ 0       │ 'id'                   │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()'  │
+│ 1       │ 'name'                 │ 'text'                     │ 'NO'        │ null                  │
+│ 2       │ 'registration_no'      │ 'text'                     │ 'YES'       │ null                  │
+│ 3       │ 'address'              │ 'text'                     │ 'NO'        │ null                  │
+│ 4       │ 'city'                 │ 'text'                     │ 'NO'        │ null                  │
+│ 5       │ 'state'                │ 'text'                     │ 'NO'        │ "'Maharashtra'::text" │
+│ 6       │ 'pincode'              │ 'text'                     │ 'NO'        │ null                  │
+│ 7       │ 'pan_number'           │ 'text'                     │ 'YES'       │ null                  │
+│ 8       │ 'gstin'                │ 'text'                     │ 'YES'       │ null                  │
+│ 9       │ 'primary_bank_id'      │ 'uuid'                     │ 'YES'       │ null                  │
+│ 10      │ 'late_fee_rate'        │ 'numeric'                  │ 'NO'        │ '18.00'               │
+│ 11      │ 'grace_period_days'    │ 'integer'                  │ 'NO'        │ '0'                   │
+│ 12      │ 'interest_calc_basis'  │ 'text'                     │ 'NO'        │ "'monthly'::text"     │
+│ 13      │ 'financial_year_start' │ 'integer'                  │ 'NO'        │ '4'                   │
+│ 14      │ 'bill_prefix'          │ 'text'                     │ 'NO'        │ "'INV'::text"         │
+│ 15      │ 'payment_prefix'       │ 'text'                     │ 'NO'        │ "'PAY'::text"         │
+│ 16      │ 'created_at'           │ 'timestamp with time zone' │ 'NO'        │ 'now()'               │
+│ 17      │ 'updated_at'           │ 'timestamp with time zone' │ 'NO'        │ 'now()'               │
+└─────────┴────────────────────────┴────────────────────────────┴─────────────┴───────────────────────┘
+
+=== COLUMNS IN public.v_flat_outstanding ===
+┌─────────┬──────────────────────┬────────────────┬─────────────┬────────────────┐
+│ (index) │ column_name          │ data_type      │ is_nullable │ column_default │
+├─────────┼──────────────────────┼────────────────┼─────────────┼────────────────┤
+│ 0       │ 'flat_id'            │ 'uuid'         │ 'YES'       │ null           │
+│ 1       │ 'wing'               │ 'text'         │ 'YES'       │ null           │
+│ 2       │ 'flat_number'        │ 'text'         │ 'YES'       │ null           │
+│ 3       │ 'flat_type'          │ 'USER-DEFINED' │ 'YES'       │ null           │
+│ 4       │ 'primary_member'     │ 'text'         │ 'YES'       │ null           │
+│ 5       │ 'phone'              │ 'text'         │ 'YES'       │ null           │
+│ 6       │ 'email'              │ 'text'         │ 'YES'       │ null           │
+│ 7       │ 'pending_bill_count' │ 'bigint'       │ 'YES'       │ null           │
+│ 8       │ 'total_outstanding'  │ 'numeric'      │ 'YES'       │ null           │
+│ 9       │ 'overdue_amount'     │ 'numeric'      │ 'YES'       │ null           │
+│ 10      │ 'total_interest'     │ 'numeric'      │ 'YES'       │ null           │
+│ 11      │ 'oldest_due_date'    │ 'date'         │ 'YES'       │ null           │
+│ 12      │ 'last_payment_date'  │ 'date'         │ 'YES'       │ null           │
+└─────────┴──────────────────────┴────────────────┴─────────────┴────────────────┘
+
+=== COLUMNS IN public.v_interest_summary ===
+┌─────────┬──────────────────────────┬───────────┬─────────────┬────────────────┐
+│ (index) │ column_name              │ data_type │ is_nullable │ column_default │
+├─────────┼──────────────────────────┼───────────┼─────────────┼────────────────┤
+│ 0       │ 'flat_id'                │ 'uuid'    │ 'YES'       │ null           │
+│ 1       │ 'wing'                   │ 'text'    │ 'YES'       │ null           │
+│ 2       │ 'flat_number'            │ 'text'    │ 'YES'       │ null           │
+│ 3       │ 'interest_entries'       │ 'bigint'  │ 'YES'       │ null           │
+│ 4       │ 'total_principal'        │ 'numeric' │ 'YES'       │ null           │
+│ 5       │ 'total_interest_charged' │ 'numeric' │ 'YES'       │ null           │
+│ 6       │ 'net_interest_due'       │ 'numeric' │ 'YES'       │ null           │
+│ 7       │ 'last_calculated'        │ 'date'    │ 'YES'       │ null           │
+└─────────┴──────────────────────────┴───────────┴─────────────┴────────────────┘
+
+=== COLUMNS IN public.v_period_collection ===
+┌─────────┬─────────────────────┬────────────────┬─────────────┬────────────────┐
+│ (index) │ column_name         │ data_type      │ is_nullable │ column_default │
+├─────────┼─────────────────────┼────────────────┼─────────────┼────────────────┤
+│ 0       │ 'billing_period_id' │ 'uuid'         │ 'YES'       │ null           │
+│ 1       │ 'period_month'      │ 'integer'      │ 'YES'       │ null           │
+│ 2       │ 'period_year'       │ 'integer'      │ 'YES'       │ null           │
+│ 3       │ 'period_status'     │ 'USER-DEFINED' │ 'YES'       │ null           │
+│ 4       │ 'due_date'          │ 'date'         │ 'YES'       │ null           │
+│ 5       │ 'total_bills'       │ 'bigint'       │ 'YES'       │ null           │
+│ 6       │ 'total_billed'      │ 'numeric'      │ 'YES'       │ null           │
+│ 7       │ 'total_collected'   │ 'numeric'      │ 'YES'       │ null           │
+│ 8       │ 'total_outstanding' │ 'numeric'      │ 'YES'       │ null           │
+│ 9       │ 'paid_count'        │ 'bigint'       │ 'YES'       │ null           │
+│ 10      │ 'overdue_count'     │ 'bigint'       │ 'YES'       │ null           │
+│ 11      │ 'collection_pct'    │ 'numeric'      │ 'YES'       │ null           │
+└─────────┴─────────────────────┴────────────────┴─────────────┴────────────────┘
+
+=== COLUMNS IN public.v_reconciliation_summary ===
+┌─────────┬────────────────────────┬───────────┬─────────────┬────────────────┐
+│ (index) │ column_name            │ data_type │ is_nullable │ column_default │
+├─────────┼────────────────────────┼───────────┼─────────────┼────────────────┤
+│ 0       │ 'bank_account_id'      │ 'uuid'    │ 'YES'       │ null           │
+│ 1       │ 'bank_name'            │ 'text'    │ 'YES'       │ null           │
+│ 2       │ 'account_number'       │ 'text'    │ 'YES'       │ null           │
+│ 3       │ 'account_name'         │ 'text'    │ 'YES'       │ null           │
+│ 4       │ 'total_txns'           │ 'bigint'  │ 'YES'       │ null           │
+│ 5       │ 'reconciled_count'     │ 'bigint'  │ 'YES'       │ null           │
+│ 6       │ 'unreconciled_count'   │ 'bigint'  │ 'YES'       │ null           │
+│ 7       │ 'disputed_count'       │ 'bigint'  │ 'YES'       │ null           │
+│ 8       │ 'total_credits'        │ 'numeric' │ 'YES'       │ null           │
+│ 9       │ 'total_debits'         │ 'numeric' │ 'YES'       │ null           │
+│ 10      │ 'unreconciled_credits' │ 'numeric' │ 'YES'       │ null           │
+└─────────┴────────────────────────┴───────────┴─────────────┴────────────────┘
+
+=== COLUMNS IN public.wings ===
+┌─────────┬──────────────┬────────────────────────────┬─────────────┬──────────────────────┐
+│ (index) │ column_name  │ data_type                  │ is_nullable │ column_default       │
+├─────────┼──────────────┼────────────────────────────┼─────────────┼──────────────────────┤
+│ 0       │ 'id'         │ 'uuid'                     │ 'NO'        │ 'uuid_generate_v4()' │
+│ 1       │ 'society_id' │ 'uuid'                     │ 'NO'        │ null                 │
+│ 2       │ 'name'       │ 'text'                     │ 'NO'        │ null                 │
+│ 3       │ 'floors'     │ 'integer'                  │ 'YES'       │ null                 │
+│ 4       │ 'is_active'  │ 'boolean'                  │ 'NO'        │ 'true'               │
+│ 5       │ 'created_at' │ 'timestamp with time zone' │ 'NO'        │ 'now()'              │
+└─────────┴──────────────┴────────────────────────────┴─────────────┴──────────────────────┘
